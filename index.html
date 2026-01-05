@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online word counter and character counter tool. Count words, characters, sentences, paragraphs, and calculate reading time instantly. Perfect for SEO, content writing, and social media.">
+    <meta name="keywords" content="word counter, character counter, text analysis, reading time, SEO tool, content writing">
+    <meta name="author" content="Word Counter Pro">
+    
+    <!-- Open Graph Tags for Social Sharing -->
+    <meta property="og:title" content="Smart Word & Character Counter - Free Online Tool">
+    <meta property="og:description" content="Professional word and character counting tool with real-time analysis, reading time calculation, and text export features.">
+    <meta property="og:type" content="website">
+    
+    <title>Smart Word & Character Counter - Free Online Tool | SEO Friendly</title>
+    
+    <!-- Preload CSS for faster rendering -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon (You can replace with your own) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="main-title">
+                <span class="title-icon">📝</span>
+                Smart Word Counter
+            </h1>
+            <p class="subtitle">Professional text analysis tool with real-time counting and export features</p>
+        </header>
+
+        <!-- Text Input Section -->
+        <section class="input-section card">
+            <div class="input-header">
+                <label for="textInput" class="input-label">Enter or Paste Your Text</label>
+                <div class="action-buttons-top">
+                    <button class="btn btn-secondary btn-small" id="resetBtn" aria-label="Clear all text">
+                        <span class="btn-icon">🗑</span>
+                        Clear
+                    </button>
+                </div>
+            </div>
+            
+            <textarea 
+                id="textInput" 
+                class="text-input" 
+                placeholder="Start typing or paste your text here... Your text is automatically saved locally."
+                aria-label="Text input area"
+                spellcheck="true"
+            ></textarea>
+
+            <!-- Character Limit Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 / 10,000 characters</p>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <h2 class="section-title">Text Statistics</h2>
+            
+            <div class="stats-grid">
+                <!-- Word Count -->
+                <div class="stat-card card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Words</h3>
+                        <p class="stat-value" id="wordCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Character Count (with spaces) -->
+                <div class="stat-card card">
+                    <div class="stat-icon">🔤</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Characters</h3>
+                        <p class="stat-value" id="charCount">0</p>
+                        <span class="stat-hint">with spaces</span>
+                    </div>
+                </div>
+
+                <!-- Character Count (without spaces) -->
+                <div class="stat-card card">
+                    <div class="stat-icon">✏</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Characters</h3>
+                        <p class="stat-value" id="charCountNoSpace">0</p>
+                        <span class="stat-hint">without spaces</span>
+                    </div>
+                </div>
+
+                <!-- Sentence Count -->
+                <div class="stat-card card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Sentences</h3>
+                        <p class="stat-value" id="sentenceCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Paragraph Count -->
+                <div class="stat-card card">
+                    <div class="stat-icon">📄</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Paragraphs</h3>
+                        <p class="stat-value" id="paragraphCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Reading Time -->
+                <div class="stat-card card">
+                    <div class="stat-icon">⏱</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Reading Time</h3>
+                        <p class="stat-value" id="readingTime">0 min</p>
+                        <span class="stat-hint">~200 words/min</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warnings Section -->
+        <div class="warnings" id="warnings"></div>
+
+        <!-- Action Buttons -->
+        <section class="action-section">
+            <h2 class="section-title">Export & Actions</h2>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="copyBtn" aria-label="Copy text to clipboard">
+                    <span class="btn-icon">📋</span>
+                    Copy Text
+                </button>
+                
+                <button class="btn btn-primary" id="downloadTxtBtn" aria-label="Download as text file">
+                    <span class="btn-icon">📥</span>
+                    Download TXT
+                </button>
+                
+                <button class="btn btn-primary" id="downloadPdfBtn" aria-label="Download as PDF file">
+                    <span class="btn-icon">📑</span>
+                    Download PDF
+                </button>
+            </div>
+        </section>
+
+        <!-- SEO Information Section -->
+        <section class="info-section card">
+            <h2 class="section-title">About This Tool</h2>
+            <div class="info-content">
+                <h3>Why Use Our Word Counter?</h3>
+                <p>
+                    Our free online word counter is the perfect tool for writers, students, bloggers, and content creators. 
+                    It provides instant, accurate text analysis including word count, character count, sentence count, 
+                    and reading time estimation. All processing happens in your browser - your text stays private and secure.
+                </p>
+                
+                <h3>Key Features</h3>
+                <ul>
+                    <li><strong>Real-time counting:</strong> Instant updates as you type</li>
+                    <li><strong>Auto-save:</strong> Never lose your work with automatic local storage</li>
+                    <li><strong>Reading time:</strong> Estimate how long it takes to read your content</li>
+                    <li><strong>Export options:</strong> Download your text as TXT or PDF</li>
+                    <li><strong>Dark mode:</strong> Easy on the eyes for extended writing sessions</li>
+                    <li><strong>Character limits:</strong> Visual progress bar and warnings</li>
+                </ul>
+
+                <h3>Perfect For</h3>
+                <p>
+                    SEO content optimization, social media posts (Twitter/X, Facebook, Instagram), 
+                    academic essays, blog articles, email campaigns, and any writing project that 
+                    requires precise word and character counting.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Smart Word Counter. Built with ❤ for writers everywhere.</p>
+            <p class="footer-note">All text processing happens locally in your browser. Your privacy is guaranteed.</p>
+        </footer>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Load JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
